@@ -1,0 +1,13 @@
+task: detect
+mode: train
+model: yolov8n.pt
+data: data/fall.yaml
+imgsz: 640
+epochs: 100
+batch: 16
+workers: 4
+project: runs/train
+name: fall_yolov8n_baseline
+pretrained: true
+exist_ok: false
+verbose: true

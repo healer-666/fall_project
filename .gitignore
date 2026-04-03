@@ -1,0 +1,8 @@
+runs/*
+!runs/.gitkeep
+weights/*.pt
+__pycache__/
+*.pyc
+Ultralytics/
+.DS_Store
+Thumbs.db
