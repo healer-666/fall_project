@@ -1,7 +1,7 @@
 task: detect
 mode: train
 model: yolov8n.pt
-data: data/fall.yaml
+data: data/data.yaml
 imgsz: 640
 epochs: 100
 batch: 16

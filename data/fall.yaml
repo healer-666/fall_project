@@ -1,7 +1,8 @@
-path: /path/to/your/fall_dataset
-train: images/train
-val: images/val
-test: images/test
+path: data
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
 names:
-  0: normal
-  1: fall
+  0: Fall-Detected

@@ -6,3 +6,4 @@ __pycache__/
 Ultralytics/
 .DS_Store
 Thumbs.db
+.data/
