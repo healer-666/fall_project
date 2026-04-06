@@ -1,9 +1,14 @@
 runs/*
 !runs/.gitkeep
 weights/*.pt
+/*.pt
 __pycache__/
 *.pyc
 Ultralytics/
 .DS_Store
 Thumbs.db
-.data/
+data/train/
+data/valid/
+data/test/
+data/README.dataset.txt
+data/README.roboflow.txt
