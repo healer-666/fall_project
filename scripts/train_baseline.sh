@@ -50,6 +50,7 @@ run_smoke() {
   print_common_info
   echo "[INFO] epochs      : ${SMOKE_EPOCHS}"
   echo "[INFO] save dir    : ${PROJECT_DIR_ABS}/${SMOKE_RUN_NAME}"
+  python scripts/check_runtime_lock.py
 
   yolo task=detect mode=train \
     model="${MODEL_PATH}" \
@@ -76,6 +77,7 @@ run_full() {
   print_common_info
   echo "[INFO] epochs      : ${BASELINE_EPOCHS}"
   echo "[INFO] save dir    : ${PROJECT_DIR_ABS}/${FULL_RUN_NAME}"
+  python scripts/check_runtime_lock.py
 
   yolo task=detect mode=train \
     model="${MODEL_PATH}" \

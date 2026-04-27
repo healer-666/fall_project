@@ -55,6 +55,7 @@ function Run-Smoke {
     Show-CommonInfo
     Write-Host "[INFO] epochs      : $SmokeEpochs"
     Write-Host "[INFO] save dir    : $ProjectDirAbs/$SmokeRunName"
+    python scripts/check_runtime_lock.py
 
     yolo task=detect mode=train `
         model=$ModelPath `
@@ -81,6 +82,7 @@ function Run-Full {
     Show-CommonInfo
     Write-Host "[INFO] epochs      : $BaselineEpochs"
     Write-Host "[INFO] save dir    : $ProjectDirAbs/$FullRunName"
+    python scripts/check_runtime_lock.py
 
     yolo task=detect mode=train `
         model=$ModelPath `
