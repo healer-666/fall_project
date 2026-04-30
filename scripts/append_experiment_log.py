@@ -29,6 +29,9 @@ def build_entry(
     imgsz: int,
     epochs: int,
     run_tag: str,
+    title: str | None,
+    experiment_id: str | None,
+    notes: str | None,
 ) -> str:
     args_path = save_dir / "args.yaml"
     results_path = save_dir / "results.csv"
@@ -39,14 +42,15 @@ def build_entry(
         rows = list(csv.DictReader(f))
     last = rows[-1]
 
-    title = "Smoke Test" if mode == "smoke" else "Full Train"
+    entry_title = title or ("Smoke Test" if mode == "smoke" else "Full Train")
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     lines = [
-        f"## {now} {title}",
+        f"## {now} {entry_title}",
         "",
         "| 项目 | 内容 |",
         "| --- | --- |",
+        *([f"| 实验编号 | `{experiment_id}` |"] if experiment_id else []),
         f"| 运行标记 | `{run_tag}` |",
         f"| 运行类型 | `{mode}` |",
         f"| 模型 | `{model}` |",
@@ -75,7 +79,7 @@ def build_entry(
         "| 结果说明 | 内容 |",
         "| --- | --- |",
         "| 训练状态 | 本次训练已成功完成，指标已自动记录。 |",
-        "| 说明 | 如果后续多次运行，本文件会按时间顺序持续追加。 |",
+        f"| 说明 | {notes or '如果后续多次运行，本文档会按时间顺序持续追加。'} |",
         "",
     ]
     return "\n".join(lines)
@@ -83,7 +87,7 @@ def build_entry(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", required=True, choices=["smoke", "full"])
+    parser.add_argument("--mode", required=True)
     parser.add_argument("--save-dir", required=True)
     parser.add_argument("--data-cfg", required=True)
     parser.add_argument("--model", required=True)
@@ -91,6 +95,9 @@ def main() -> None:
     parser.add_argument("--epochs", required=True, type=int)
     parser.add_argument("--run-tag", required=True)
     parser.add_argument("--log-file", default="试验记录.md")
+    parser.add_argument("--title")
+    parser.add_argument("--experiment-id")
+    parser.add_argument("--notes")
     args = parser.parse_args()
 
     log_path = Path(args.log_file)
@@ -105,6 +112,9 @@ def main() -> None:
         imgsz=args.imgsz,
         epochs=args.epochs,
         run_tag=args.run_tag,
+        title=args.title,
+        experiment_id=args.experiment_id,
+        notes=args.notes,
     )
     with log_path.open("a", encoding="utf-8") as f:
         f.write(entry)

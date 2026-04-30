@@ -1,17 +1,44 @@
-runs/*
-!runs/.gitkeep
-weights/*.pt
-/*.pt
+# Private datasets and generated data
+data/
+data_distorted/
+data_distorted_acvm/
+extreme_view_test/
+
+# Training outputs and model weights
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+
+# Experiment records and unpublished drafts
+/试验记录.md
+/0415试验记录.md
+paper/
+main.tex
+*.docx
+
+# Local caches and temporary files
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+*.log
+.env
+wandb/
 Ultralytics/
+_codex_tmp/
+u8bd5/
+*.tmp
+*.temp
 .DS_Store
 Thumbs.db
-data/train/
-data/valid/
-data/test/
-data/README.dataset.txt
-data/README.roboflow.txt
-data_distorted
-data_distorted_acvm/
-runs/eval/
+
+# Local private summaries
+configs/baseline_metrics.json
+/run_siamese_full_experiment.py
+
+# Local detailed experiment helpers not included in the public release
+/scripts/eval_distorted.py
+/scripts/eval_distorted.ps1
+/scripts/eval_suite.py
+/scripts/run_mainline_experiment.ps1
