@@ -1,6 +1,7 @@
 # Private datasets and generated data
 data/
 data_distorted/
+data_distorted_acvm/
 extreme_view_test/
 
 # Training outputs and model weights

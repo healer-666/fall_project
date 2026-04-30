@@ -101,6 +101,28 @@ results/   Public headline result summary.
 figures/   Synthetic method diagrams only; no dataset images.
 ```
 
+## ACVM Experimental Workflow
+
+ACVM is implemented as an external training orchestration layer. It does not modify the YOLO network or Ultralytics source code.
+
+Local-only ACVM entry points:
+
+- `scripts/generate_viewpoint_distortions.py`: generate multi-severity pitch/yaw datasets.
+- `scripts/build_acvm_train_list.py`: build clean/distorted YOLO train lists for a target ratio.
+- `scripts/run_acvm.py`: run staged ACVM training and write `acvm_history.csv`.
+- `scripts/evaluate_acvm.py`: evaluate clean, synthetic pitch/yaw, and CAUCAFall test sets in one table.
+
+Recommended local ACVM flow:
+
+```powershell
+conda run -n fall-yolov8 python scripts/generate_viewpoint_distortions.py --overwrite
+conda run -n fall-yolov8 python scripts/run_acvm.py --dry-run --max-stages 1 --sample-limit 64 --run-tag smoke
+conda run -n fall-yolov8 python scripts/run_acvm.py --variant acvm --model yolov8n.pt
+conda run -n fall-yolov8 python scripts/evaluate_acvm.py --weights runs/acvm/acvm_<run_tag>/train/stage_20/weights/last.pt
+```
+
+Generated datasets, run outputs, model weights, and detailed private results stay local and are ignored by Git.
+
 ## Current Status
 
 The project is in the paper-drafting and public-cleanup stage. The main conclusion has been established in private experiments. Planned next steps include multi-seed validation, error-case visualization, speed/complexity analysis, and manuscript writing.
