@@ -227,3 +227,47 @@ bash scripts/train_baseline.sh smoke
 ```bash
 bash scripts/train_baseline.sh full
 ```
+
+## 10. ACVM 实验入口
+
+第三阶段 ACVM 不修改 YOLO 网络结构，而是通过外部脚本控制训练数据列表和分阶段训练。
+
+### 固定数据配置
+
+- `data/data.yaml` / `data/roboflow_clean.yaml`：clean baseline。
+- `data/fixed_mix_80_20.yaml`：当前已有的 80/20 固定混合训练列表。
+- `runs/acvm/<run_tag>/lists/` 与 `runs/acvm/<run_tag>/data_yamls/`：ACVM 运行时生成的 stage train list 和临时 data yaml。
+
+### 生成多强度 pitch/yaw 数据
+
+```powershell
+conda run -n fall-yolov8 python scripts/generate_viewpoint_distortions.py --overwrite
+```
+
+默认会生成 `0.05, 0.10, 0.15, 0.20, 0.25, 0.30` 六档 pitch/yaw 数据到 `data_distorted_acvm/`。
+
+### ACVM 干运行检查
+
+```powershell
+conda run -n fall-yolov8 python scripts/run_acvm.py --dry-run --max-stages 1 --sample-limit 64 --run-tag smoke
+```
+
+### 正式 ACVM 训练
+
+```powershell
+conda run -n fall-yolov8 python scripts/run_acvm.py --variant acvm --model yolov8n.pt
+```
+
+训练历史会写入：
+
+```text
+runs/acvm/acvm_<run_tag>/acvm_history.csv
+```
+
+### 统一评估
+
+```powershell
+conda run -n fall-yolov8 python scripts/evaluate_acvm.py --weights runs/acvm/acvm_<run_tag>/train/stage_20/weights/last.pt
+```
+
+评估脚本会输出 clean test、synthetic pitch/yaw 多强度测试、CAUCAFall Test C 和 Test D 的结果表。

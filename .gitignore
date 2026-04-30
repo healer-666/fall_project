@@ -12,3 +12,6 @@ data/valid/
 data/test/
 data/README.dataset.txt
 data/README.roboflow.txt
+data_distorted
+data_distorted_acvm/
+runs/eval/
